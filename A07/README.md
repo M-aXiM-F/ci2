@@ -9,7 +9,7 @@ cd ci2/A07/
 python3 -m venv .venv
 . .venv/bin/activate
 pip install openbabel
-obabel ala.smi -O ala.pov --gen3D
+obabel ala.smi -O ala.pov --gen3D #here we modify ala.pov by removing background, camera, light and final "mol.pov" at the end of the file
 sudo apt install povray
-povray +Iala5.pov +Oala5.png +W100 +H800 +A -D
+povray +Iala5.pov +Oala5.png +W1000 +H800 +A -D
 ```
