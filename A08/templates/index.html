@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Search - ChEMBL Lookup{% endblock %}
+{% block content %}
+<h2>Search for a Compound</h2>
+
+{% if error %} <div class="error"> {{ error }} </div> {% endif %}
+
+<form method="POST" action="{{ url_for('search') }}">
+    <label for="smiles">Enter SMILES:</label>
+    <input type="text" id="smiles" name="smiles" placeholder="e.g., OC(=O)CCC(=O)O" required>
+    <button type="submit">Search</button>
+</form>
+{% endblock %}

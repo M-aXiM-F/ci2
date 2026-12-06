@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Results for {{ smiles }} - ChEMBL Lookup{% endblock %}
+{% block content %}
+<h2>Results for: {{ smiles }}</h2>
+
+<form method="POST" action="{{ url_for('search') }}">
+    <label for="smiles">Search again (SMILES):</label>
+    <input type="text" id="smiles" name="smiles" value="{{ smiles }}" required>
+    <button type="submit">Search</button>
+</form>
+
+<div class="molecule-info">
+    <p><strong>Source:</strong> {{ result.source }}</p>
+    <p><strong>Name:</strong> {{ result.name or 'n/a' }}</p>
+    <p><strong>ChEMBL ID:</strong> <a href="{{ result.page_url }}" target="_blank">{{ result.chembl_id }}</a></p>
+    <p><strong>Molecule type:</strong> {{ result.type }}</p>
+</div>
+
+<div class="molecule-image">
+    <h3>Structure</h3>
+    <img src="{{ result.image_url }}" alt="Structure of {{ result.chembl_id }}">
+</div>
+
+<div class="properties">
+    <h3>Properties</h3>
+    <table>
+        <thead> <tr> <th>Property</th> <th>Value</th> </tr> </thead>
+        <tbody>
+            {% if result.properties.full_molformula %}
+            <tr><td>Molecular Formula</td><td>{{ result.properties.full_molformula }}</td></tr>
+            {% endif %}
+            {% if result.properties.full_mwt %}
+            <tr><td>Molecular Weight</td><td>{{ result.properties.full_mwt }} g/mol</td></tr>
+            {% endif %}
+            {% if result.properties.alogp %}
+            <tr><td>ALogP</td><td>{{ result.properties.alogp }}</td></tr>
+            {% endif %}
+            {% if result.properties.psa %}
+            <tr><td>Polar Surface Area</td><td>{{ result.properties.psa }}</td></tr>
+            {% endif %}
+            {% if result.properties.hba %}
+            <tr><td>H-bond Acceptors</td><td>{{ result.properties.hba }}</td></tr>
+            {% endif %}
+            {% if result.properties.hbd %}
+            <tr><td>H-bond Donors</td><td>{{ result.properties.hbd }}</td></tr>
+            {% endif %}
+            {% if result.properties.rtb %}
+            <tr><td>Rotatable Bonds</td><td>{{ result.properties.rtb }}</td></tr>
+            {% endif %}
+            {% if result.smiles %}
+            <tr><td>SMILES</td><td><code>{{ result.smiles }}</code></td></tr>
+            {% endif %}
+            {% if result.inchi %}
+            <tr><td>InChI</td><td><code>{{ result.inchi }}</code></td></tr>
+            {% endif %}
+            {% if result.inchikey %}
+            <tr><td>InChIKey</td><td><code>{{ result.inchikey }}</code></td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% if result.synonyms %}
+<div class="synonyms">
+    <h3>Synonyms</h3>
+    <p>{{ result.synonyms | join(', ') }}</p>
+</div>
+{% endif %}
+{% endblock %}
